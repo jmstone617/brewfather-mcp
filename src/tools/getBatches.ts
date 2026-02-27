@@ -3,20 +3,28 @@ import { getAuthHeaders } from "../utils/helpers.js";
 
 export const getBatchesHandler: ToolHandler = {
     name: "get_batches",
-    description: "Retrieves a list of the most recent batches from BrewFather",
+    description: "Retrieves a list of the most recent batches from BrewFather. If you don't find the batch summary details you are looking for, keep looking by passing to start_after the _id of the last batch returned until you find it or run out of results.",
     inputSchema: {
         type: "object",
         properties: {
             limit: {
                 type: "number",
-                description: "Number of recent batches to retrieve (default 5)",
+                description: "Number of recent batches to retrieve (default 10, max 50)",
             },
+            start_after: { 
+                type: "string", 
+                description: "The _id of the last item in the previous request to get the next page of results." 
+            }
         },
         required: [],
     },
     run: async (input: any) => {
-        const args = input as { limit?: number };
-        const limit = args.limit ? args.limit : 5;
+        const args = input as { 
+            limit?: number,
+            start_after?: string,
+        };
+        const limit = args.limit ? args.limit : 10;
+        const startAfter = args.start_after;
 
         try {
             const response = await fetch(
