@@ -8,6 +8,8 @@ import "dotenv/config";
 import getBatchesHandler from "./tools/getBatches.js";
 import getBatchDetailsHandler from "./tools/getBatchDetails.js";
 import getInventoryFermentablesHandler from "./tools/getInventoryFermentables.js";
+import getLastReadingHandler from "./tools/getLastReading.js";
+import getBatchReadingsHandler from "./tools/getBatchReadings.js";
 
 // 1. Initialize the server
 const server = new Server(
@@ -29,6 +31,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             getBatchesHandler,
             getBatchDetailsHandler,
             getInventoryFermentablesHandler,
+            getLastReadingHandler,
+            getBatchReadingsHandler,
         ],
     };
 });
@@ -43,6 +47,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
     else if (request.params.name === getInventoryFermentablesHandler.name) {
         return await getInventoryFermentablesHandler.run(request.params.arguments);
+    }
+    else if (request.params.name === getLastReadingHandler.name) {
+        return await getLastReadingHandler.run(request.params.arguments);
+    }
+    else if (request.params.name === getBatchReadingsHandler.name) {
+        return await getBatchReadingsHandler.run(request.params.arguments);
     }
 
     throw new Error("Tool not found");

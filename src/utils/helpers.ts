@@ -10,3 +10,12 @@ export function getAuthHeaders() {
         "Content-Type": "application/json",
     };
 }
+
+// Error text for a failed BrewFather response, e.g. describeHttpError(res, "retrieving readings")
+export function describeHttpError(response: Response, action: string) {
+    if (response.status === 429) {
+        const retryAfter = response.headers.get("Retry-After") ?? "not provided";
+        return `Error ${action}: BrewFather rate limit reached (500 calls per hour). Retry-After: ${retryAfter}`;
+    }
+    return `Error ${action} (HTTP ${response.status})`;
+}
