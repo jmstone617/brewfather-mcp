@@ -27,8 +27,14 @@ export const getBatchesHandler: ToolHandler = {
         const startAfter = args.start_after;
 
         try {
+            const params = new URLSearchParams({
+                limit: String(limit),
+                order_by_direction: "desc",
+                order_by: "brewDate",
+            });
+            if (startAfter) params.set("start_after", startAfter);
             const response = await fetch(
-                `https://api.brewfather.app/v2/batches?limit=${limit}&order_by_direction=desc&order_by=brewDate`,
+                `https://api.brewfather.app/v2/batches?${params.toString()}`,
                 {
                     headers: getAuthHeaders(),
                 }
